@@ -1,4 +1,4 @@
-namespace core;
+namespace audio_tags_core;
 
 import std;
 

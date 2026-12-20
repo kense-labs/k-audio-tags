@@ -1,7 +1,7 @@
 namespace audio_tags;
 
 import std;
-import .internal.core;
+import .internal.audio_tags_core;
 
 struct Id3Summary {
     ok:            bool = false,
@@ -19,7 +19,7 @@ fn tags_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn build_id3_fixture(major: i64, payload_len: i64, bad_syncsafe: bool, trunc: bool) -> u8[>..] {
-    return core::build_id3(major, payload_len, bad_syncsafe, trunc);
+    return audio_tags_core::build_id3(major, payload_len, bad_syncsafe, trunc);
 }
 
 fn read_tags(data: const u8[:]) -> Id3Summary {
@@ -30,10 +30,10 @@ fn read_tags(data: const u8[:]) -> Id3Summary {
     if maj < 2 || maj > 4 {
         return Id3Summary { ok: false, rc: 1, .. };
     }
-    if !core::is_syncsafe(data, 6) {
+    if !audio_tags_core::is_syncsafe(data, 6) {
         return Id3Summary { ok: false, rc: 2, .. };
     }
-    let sz = core::decode_syncsafe(data, 6);
+    let sz = audio_tags_core::decode_syncsafe(data, 6);
     if 10 + sz > data.len {
         return Id3Summary { ok: false, rc: 3, .. };
     }
