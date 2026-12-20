@@ -1,6 +1,6 @@
 # k-audio-tags
 
-K1551 · 曲目信息读取 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1551 · 曲目信息读取 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 纯 K ID3v2 音频标签头解析器，校验 ID3 魔数、版本(2..4)、28 位同步安全整数(每字节 MSB==0)与标签总长边界。
 
@@ -11,7 +11,7 @@ K1551 · 曲目信息读取 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import audio_tags;`：
 
 ```sh
-k add kense-labs/k-audio-tags --version "^0.1.0"
+k add kense-labs/k-audio-tags --version "^0.1.1"
 k lock
 k audit
 ```
