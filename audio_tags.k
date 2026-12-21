@@ -10,7 +10,7 @@ struct Id3Summary {
     tag_bytes:     i64  = 0,
 }
 
-fn tags_diagnostic(rc: i64) -> const u8[:] {
+inline fn tags_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_id3_header"; }
     if rc == 2 { return "invalid_syncsafe_integer"; }
@@ -18,11 +18,11 @@ fn tags_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_error";
 }
 
-fn build_id3_fixture(major: i64, payload_len: i64, bad_syncsafe: bool, trunc: bool) -> u8[>..] {
+inline fn build_id3_fixture(major: i64, payload_len: i64, bad_syncsafe: bool, trunc: bool) -> u8[>..] {
     return audio_tags_core::build_id3(major, payload_len, bad_syncsafe, trunc);
 }
 
-fn read_tags(data: const u8[:]) -> Id3Summary {
+inline fn read_tags(data: const u8[:]) -> Id3Summary {
     if data.len < 10 || data[0] != 73 || data[1] != 68 || data[2] != 51 {
         return Id3Summary { ok: false, rc: 1, .. };
     }
